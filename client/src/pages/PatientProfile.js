@@ -35,7 +35,7 @@ const PatientProfile = () => {
     {
       loadingUpdate: false,
       loadingDelete: false,
-    }
+    },
   );
 
   const { id } = useParams();
@@ -62,8 +62,8 @@ const PatientProfile = () => {
     const fetchPatientInfo = async () => {
       try {
         const response = await axios.get(
-          `https://doctor-api-umjl.onrender.com/api/users/patients/${id}`,
-          { headers: { authorization: `Bearer ${userInfo.token}` } }
+          `http://13.60.52.167/api/users/patients/${id}`,
+          { headers: { authorization: `Bearer ${userInfo.token}` } },
         );
 
         setFormPatientData({
@@ -104,7 +104,7 @@ const PatientProfile = () => {
       localDispatch({ type: "UPDATE_REQ" });
 
       const { data } = await axios.put(
-        `https://doctor-api-umjl.onrender.com/api/users/patients/${id}`,
+        `http://13.60.52.167/api/users/patients/${id}`,
         {
           updatedPatientData: {
             fullName: formPatientData.fullName,
@@ -114,7 +114,7 @@ const PatientProfile = () => {
         },
         {
           headers: { authorization: `Bearer ${userInfo.token}` },
-        }
+        },
       );
 
       localDispatch({ type: "UPDATE_SUCCESS" });
@@ -137,8 +137,8 @@ const PatientProfile = () => {
         localDispatch({ type: "DELETE_REQ" });
 
         const { data } = await axios.delete(
-          `https://doctor-api-umjl.onrender.com/api/users/patients/delete/${id}`,
-          { headers: { authorization: `Bearer ${userInfo.token}` } }
+          `http://13.60.52.167/api/users/patients/delete/${id}`,
+          { headers: { authorization: `Bearer ${userInfo.token}` } },
         );
 
         ctxDispatch({

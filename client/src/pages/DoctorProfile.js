@@ -82,7 +82,7 @@ const DoctorProfile = () => {
         formPasswords.newPassword.length < 7)
     ) {
       return toast.error(
-        "Passwords did not match or password length less than 7 characters"
+        "Passwords did not match or password length less than 7 characters",
       );
     }
 
@@ -93,7 +93,7 @@ const DoctorProfile = () => {
         formPasswords.newPassword.length > 0 ? formPasswords.newPassword : null;
 
       const { data } = await axios.put(
-        `https://doctor-api-umjl.onrender.com/api/users/profile`,
+        `http://13.60.52.167/api/users/profile`,
         {
           fullName: formDoctorData.fullName,
           email: formDoctorData.email,
@@ -101,7 +101,7 @@ const DoctorProfile = () => {
           contactInfo: formDoctorData.contactInfo,
           password: passwordToSend,
         },
-        { headers: { authorization: `Bearer ${userInfo.token}` } }
+        { headers: { authorization: `Bearer ${userInfo.token}` } },
       );
 
       dispatch({ type: `UPDATE_SUCCESS` });

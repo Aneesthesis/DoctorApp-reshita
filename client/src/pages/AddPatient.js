@@ -27,13 +27,13 @@ const AddPatient = () => {
 
     try {
       const { data } = await axios.post(
-        "https://doctor-api-umjl.onrender.com/api/users/patients/add",
+        "http://13.60.52.167/api/users/patients/add",
         {
           fullName: patientData.name,
           age: patientData.age,
           medicalHistory: patientData.medicalHistory,
         },
-        { headers: { authorization: `Bearer ${userInfo.token}` } }
+        { headers: { authorization: `Bearer ${userInfo.token}` } },
       );
 
       ctxDispatch({ type: "ADD_PATIENT", payload: data });

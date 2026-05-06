@@ -28,11 +28,11 @@ function Signin() {
     e.preventDefault();
     try {
       const { data } = await axios.post(
-        "https://doctor-api-umjl.onrender.com/api/users/signin",
+        "http://13.60.52.167/api/users/signin",
         {
           email,
           password,
-        }
+        },
       );
       ctxDispatch({ type: "USER_SIGNIN", payload: data });
       localStorage.setItem("userInfo", JSON.stringify(data));
