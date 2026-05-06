@@ -27,7 +27,7 @@ const AddPatient = () => {
 
     try {
       const { data } = await axios.post(
-        "http://13.60.52.167/api/users/patients/add",
+        "/api/users/patients/add",
         {
           fullName: patientData.name,
           age: patientData.age,

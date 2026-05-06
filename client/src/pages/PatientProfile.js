@@ -61,10 +61,9 @@ const PatientProfile = () => {
   useEffect(() => {
     const fetchPatientInfo = async () => {
       try {
-        const response = await axios.get(
-          `http://13.60.52.167/api/users/patients/${id}`,
-          { headers: { authorization: `Bearer ${userInfo.token}` } },
-        );
+        const response = await axios.get(`/api/users/patients/${id}`, {
+          headers: { authorization: `Bearer ${userInfo.token}` },
+        });
 
         setFormPatientData({
           ...initialPatientData,
@@ -104,7 +103,7 @@ const PatientProfile = () => {
       localDispatch({ type: "UPDATE_REQ" });
 
       const { data } = await axios.put(
-        `http://13.60.52.167/api/users/patients/${id}`,
+        `/api/users/patients/${id}`,
         {
           updatedPatientData: {
             fullName: formPatientData.fullName,
@@ -137,7 +136,7 @@ const PatientProfile = () => {
         localDispatch({ type: "DELETE_REQ" });
 
         const { data } = await axios.delete(
-          `http://13.60.52.167/api/users/patients/delete/${id}`,
+          `/api/users/patients/delete/${id}`,
           { headers: { authorization: `Bearer ${userInfo.token}` } },
         );
 

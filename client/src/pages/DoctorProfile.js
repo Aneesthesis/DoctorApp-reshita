@@ -93,7 +93,7 @@ const DoctorProfile = () => {
         formPasswords.newPassword.length > 0 ? formPasswords.newPassword : null;
 
       const { data } = await axios.put(
-        `http://13.60.52.167/api/users/profile`,
+        `/api/users/profile`,
         {
           fullName: formDoctorData.fullName,
           email: formDoctorData.email,

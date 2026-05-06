@@ -27,13 +27,10 @@ function Signin() {
   const signinHandler = async (e) => {
     e.preventDefault();
     try {
-      const { data } = await axios.post(
-        "http://13.60.52.167/api/users/signin",
-        {
-          email,
-          password,
-        },
-      );
+      const { data } = await axios.post("/api/users/signin", {
+        email,
+        password,
+      });
       ctxDispatch({ type: "USER_SIGNIN", payload: data });
       localStorage.setItem("userInfo", JSON.stringify(data));
       navigate(redirect || "/");
